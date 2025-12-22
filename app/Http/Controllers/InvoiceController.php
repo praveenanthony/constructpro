@@ -79,10 +79,14 @@ class InvoiceController extends Controller
 
             // Update project status only if all activities are complete
             // and total invoice subtotal matches contract value
-            if ($allActivitiesComplete && $project->contract_value == $totalInvoiceSubtotal) {
+            $contractValue = round((float) $project->estimated_value, 2);
+            $invoiceTotal  = round((float) $totalInvoiceSubtotal, 2);
+
+            if ($allActivitiesComplete && $contractValue <= $invoiceTotal) {
                 $project->status = 'complete';
                 $project->save();
             }
+
 
             return redirect()->route('print', $invoice->id);
         } catch (Exception $e) {

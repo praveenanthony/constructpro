@@ -62,7 +62,7 @@
         <tbody>
             @forelse($completes as $complete)
                 @php
-                    $progress = $ongoing->activities;
+                    $progress = $complete->activities;
 
                     $otherActualCont = $progress->count();
                     $otherActualprogess = $progress->sum('progress');

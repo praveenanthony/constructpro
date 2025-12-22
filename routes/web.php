@@ -133,6 +133,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/quantitation/view/{id}', [QuantitationController::class, 'view'])->name('quantitation.view');
 
     Route::get('/reports', [ReportController::class, 'index'])->name('reports');
+    Route::get('/reports/project', [ReportController::class, 'project'])->name('reports.project');
+    Route::get('/reports/expenses', [ReportController::class, 'expenses'])->name('reports.expenses');
+    Route::get('/reports/project/view', [ReportController::class, 'projectView'])->name('reports.project.view');
+    Route::get('/reports/expenses/view', [ReportController::class, 'expensesView'])->name('reports.expenses.view');
 });
 
 Route::middleware(['auth'])->group(function () {

@@ -23,16 +23,16 @@
         <p class="text-gray-500 text-sm">Budget analysis and expense tracking</p>
     </div>
     <div class="mt-5 flex gap-5">
-        <div class="w-1/3 p-5 bg-red-50 rounded-md">
+        <a href="{{ route('reports.project.view') }}" class="w-1/3 p-5 bg-red-50 rounded-md">
             <img src="{{ asset('icons/Project1.png') }}" alt="" class="mb-2">
             <p class="font-semibold mb-1">Project Reports</p>
             <p>Monitor project progress, timelines, and status for all ongoing and completed work.</p>
-        </div>
-        <div class="w-1/3 p-5 bg-red-50 rounded-md">
+        </a>
+        <a href="{{ route('reports.expenses.view') }}" class="w-1/3 p-5 bg-red-50 rounded-md">
             <img src="{{ asset('icons/Cost.png') }}" alt="" class="mb-2">
             <p class="font-semibold mb-1">Expenses Reports</p>
             <p>Track and manage all project-related expenses, including materials, labor, and overhead costs.</p>
-        </div>
+        </a>
         <div class="w-1/3"></div>
     </div>
 </div>

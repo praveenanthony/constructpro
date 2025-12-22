@@ -222,23 +222,30 @@
                         </td>
 
                         {{-- Status (Paid / Unpaid / Overpaid) --}}
-                        <td class="py-2 px-3 text-end">
-                            @php
-                            $price = $activity->price ?? 0;
-                            $actual = $activity->actual_price ?? 0;
-                            @endphp
+                                <td class="py-2 px-3 text-end">
+                                    @php
+                                        $price = $activity->price ?? 0;
+                                        $actual = $activity->actual_price ?? 0;
+                                    @endphp
 
-                            @if ($actual == $price)
-                            <span
-                                class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-semibold">Paid</span>
-                            @elseif ($actual < $price) <span
-                                class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs font-semibold">
-                                Unpaid</span>
-                                @else
-                                <span
-                                    class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-semibold">Overpaid</span>
-                                @endif
-                        </td>
+                                    @if ($price == 0 && $actual == 0)
+                                        <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                            Pending
+                                        </span>
+                                    @elseif ($actual == $price)
+                                        <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                            Paid
+                                        </span>
+                                    @elseif ($actual < $price) <span
+                                            class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                            Unpaid
+                                        </span>
+                                    @else
+                                        <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                            Overpaid
+                                        </span>
+                                    @endif
+                                </td>
                     </tr>
                     @empty
                     <tr>

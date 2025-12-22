@@ -60,11 +60,19 @@
                 </div>
                 <div class="flex justify-between">
                     <span class="font-medium">Actual Budget:</span>
-                    <span>{{ number_format($project->actual_budget ?? 0, 2) }}</span>
+                    <span>{{ number_format($project->actual_value ?? 0, 2) }}</span>
                 </div>
                 <div class="flex justify-between">
                     <span class="font-medium">Revenue:</span>
-                    <span>{{ number_format($project->revenue ?? 0, 2) }}</span>
+                    <span>
+    {{ number_format(
+        $project->actual_value
+            ? ($project->contract_value - $project->actual_value)
+            : 0,
+        2
+    ) }}
+</span>
+
                 </div>
             </div>
         </div>
@@ -99,8 +107,8 @@
             <div class="mt-2">
                 <span class="font-medium">Total Worked Hours:</span>
                 @php
-                // Example calculation: remaining days * 10 (replace with actual logic)
-                $workedHours = ($project->total_worked_days ?? 0) * 10;
+               // Example calculation: remaining days * 8 hours per day
+                        $workedHours = ($remainingDays > 0 ? $remainingDays : 0) * 8;
                 @endphp
                 <span class="text-orange-500">{{ $workedHours }}</span> hrs
             </div>
@@ -276,15 +284,22 @@
                             $actual = $activity->actual_price ?? 0;
                             @endphp
 
-                            @if ($actual == $price)
-                            <span
-                                class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-semibold">Paid</span>
+                            @if ($price == 0 && $actual == 0)
+                            <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                Pending
+                            </span>
+                            @elseif ($actual == $price)
+                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                Paid
+                            </span>
                             @elseif ($actual < $price) <span
                                 class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs font-semibold">
-                                Unpaid</span>
+                                Unpaid
+                                </span>
                                 @else
-                                <span
-                                    class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-semibold">Overpaid</span>
+                                <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                    Overpaid
+                                </span>
                                 @endif
                         </td>
                     </tr>

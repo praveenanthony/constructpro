@@ -24,13 +24,13 @@
 
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="project_name" class="font-medium text-gray-700">Project Name</label>
-                        <input type="text" id="project_name" name="project_name" class="border px-2 py-1 rounded">
+                        <input type="text" id="project_name" name="project_name" class="border px-2 py-1 rounded" required>
                     </div>
 
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="client_name" class="font-medium text-gray-700">Client Name</label>
                         <select id="client_name" name="client_name"
-                            class="border px-2 py-1 rounded w-full focus:outline-none focus:ring-2 focus:ring-orange-400 transition">
+                            class="border px-2 py-1 rounded w-full focus:outline-none focus:ring-2 focus:ring-orange-400 transition" required>
                             <option value="" disabled selected>Select a client</option>
                             @forelse ($clients as $client)
                             <option value="{{ $client->id }}">{{ $client->f_name . ' ' . $client->l_name }}</option>
@@ -47,7 +47,7 @@
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="project_type" class="font-medium text-gray-700">Project Type</label>
                         <select id="project_type" name="project_type"
-                            class="border border-gray-300 px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            class="border border-gray-300 px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-orange-500" required>
                             <option value="">Select Project Type</option>
                             <option value="residential">Residential Building</option>
                             <option value="commercial">Commercial Building</option>
@@ -63,7 +63,7 @@
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="project_location" class="font-medium text-gray-700">Project Location</label>
                         <input type="text" id="project_location" name="project_location"
-                            class="border px-2 py-1 rounded">
+                            class="border px-2 py-1 rounded" required>
                     </div>
                 </div>
 
@@ -71,11 +71,11 @@
                 <div class="flex w-full gap-10">
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="start_date" class="font-medium text-gray-700">Project Start Date</label>
-                        <input type="date" id="start_date" name="start_date" class="border px-2 py-1 rounded">
+                        <input type="date" id="start_date" name="start_date" class="border px-2 py-1 rounded" required>
                     </div>
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="finish_date" class="font-medium text-gray-700">Project Finish Date</label>
-                        <input type="date" id="finish_date" name="finish_date" class="border px-2 py-1 rounded">
+                        <input type="date" id="finish_date" name="finish_date" class="border px-2 py-1 rounded" required>
                     </div>
                 </div>
 
@@ -110,11 +110,11 @@
                 <div class="flex w-full gap-10">
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="project_size" class="font-medium text-gray-700">Project Size (sq.ft)</label>
-                        <input type="number" id="project_size" name="project_size" class="border px-2 py-1 rounded">
+                        <input type="number" id="project_size" name="project_size" class="border px-2 py-1 rounded" required>
                     </div>
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="contract_value" class="font-medium text-gray-700">Contract Value</label>
-                        <input type="number" id="contract_value" name="contract_value" class="border px-2 py-1 rounded">
+                        <input type="number" id="contract_value" name="contract_value" class="border px-2 py-1 rounded" required>
                     </div>
                 </div>
 

@@ -90,7 +90,7 @@
 
         <!-- Remaining Budget -->
         <div class="p-4 w-1/4 bg-[#F45B1E12] rounded-xl shadow hover:shadow-md transition cursor-pointer">
-            <h3 class="text-gray-700">Remaining Budget</h3>
+            <h3 class="text-gray-700">Revenue</h3>
             <p class="text-xl font-semibold text-black mt-1">
                 {{ number_format(($project->estimated_value ?? 0) - ($project->actual_value ?? 0), 2) }}
             </p>

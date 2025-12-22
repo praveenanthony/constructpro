@@ -215,7 +215,7 @@
             </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
-                <a href="{{ route('qualityqualitysupervisor.project.view', ['id'=>$overdue->id]) }}"
+                <a href="{{ route('qualitysupervisor.project.view', ['id'=>$overdue->id]) }}"
                     class="text-blue-600 hover:underline">View</a>
             </td>
         </tr>

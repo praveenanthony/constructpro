@@ -27,9 +27,13 @@
                     <span class="font-semibold">Project Size:</span>
                     <span>{{ $project->project_size }}</span>
                 </div>
-                <div class="flex flex-col col-span-2">
+                <div class="flex flex-col">
                     <span class="font-semibold">Project Location:</span>
                     <span>{{ $project->project_location }}</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-semibold">Contract Value:</span>
+                    <span>{{ $project->contract_value }}</span>
                 </div>
             </div>
         </div>

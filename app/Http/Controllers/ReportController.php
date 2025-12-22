@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\ProjectActivity;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ReportController extends Controller
 {
@@ -29,5 +31,38 @@ class ReportController extends Controller
             ->sum('actual_price');
 
         return view('pages.report.report', compact('project', 'equipmentTotal', 'laborsTotal', 'otherTotal'));
+    }
+
+    public function project()
+    {
+        $projects = Project::all();
+
+        $pdf = Pdf::loadView('pages.report.pdf.project-report', compact('projects'));
+
+        return $pdf->download('project-report.pdf');
+    }
+
+    public function expenses()
+    {
+        $expenses = ProjectActivity::all();
+
+        $pdf = Pdf::loadView('pages.report.pdf.expenses-report', compact('expenses'));
+
+        return $pdf->download('expenses-report.pdf');
+    }
+
+    
+    public function projectView()
+    {
+        $projects = Project::all();
+
+        return view('pages.report.project-report', compact('projects'));
+    }
+
+    public function expensesView()
+    {
+        $expenses = ProjectActivity::all();
+
+        return view('pages.report.expenses-report', compact('expenses'));
     }
 }
